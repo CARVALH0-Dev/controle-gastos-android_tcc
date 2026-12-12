@@ -10,7 +10,11 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import br.senai.tcc.Adapter.DespesaAdapter;
+import br.senai.tcc.Modelo.Despesa;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -28,6 +32,14 @@ public class MainActivity extends AppCompatActivity {
 
         RecyclerView rv = findViewById(R.id.rvLista_Despesa);
         rv.setLayoutManager(new LinearLayoutManager(this));
+
+        List<Despesa> fake = new ArrayList<>();
+        fake.add(new Despesa(1, "Mercado", 50.9, "12/12/2026"));
+        fake.add(new Despesa(2, "Uber", 22.3, "12/12/2026"));
+
+        adapter = new DespesaAdapter(fake);
+        rv.setAdapter(adapter);
+
     }
 
 

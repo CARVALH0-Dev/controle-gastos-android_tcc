@@ -3,11 +3,11 @@ package br.senai.tcc.Modelo;
 public class Despesa {
     private int id;
     private String descricao;
-    private float valor;
+    private double valor;
     private String Data;
 
 
-    public Despesa(int id, String descricao, float valor, String data) {
+    public Despesa(int id, String descricao, double valor, String data) {
         this.id = id;
         this.descricao = descricao;
         this.valor = valor;
