@@ -50,7 +50,11 @@ public class MainActivity extends AppCompatActivity {
             Intent intent = new Intent(this, form_despesa.class);
             startActivity(intent);
         });
-
-
     }
+
+    @Override
+    protected void onResume(){
+        super.onResume();
+        adapter.atualizar(dao.listar());
+    };
 }
