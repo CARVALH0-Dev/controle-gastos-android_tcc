@@ -12,9 +12,9 @@ public class DbHelper extends SQLiteOpenHelper {
 
     private static final String TABLE = "Despesas";
     private static final String ID = "id";
-    private static final String DESCRICAO = "Descricao";
-    private static final String VALOR = "Valor";
-    private static final String DATA = "Data";
+    private static final String DESCRICAO = "descricao";
+    private static final String VALOR = "valor";
+    private static final String DATA = "data";
     public DbHelper(Context context) {
         super(context, db_name, null, db_version);
     }
