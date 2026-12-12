@@ -1,7 +1,9 @@
 package br.senai.tcc;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
+import android.widget.Button;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -23,6 +25,8 @@ public class MainActivity extends AppCompatActivity {
     private DespesaAdapter adapter;
     private DAO dao;
 
+    private Button btnNova;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -40,6 +44,11 @@ public class MainActivity extends AppCompatActivity {
         rv.setLayoutManager(new LinearLayoutManager(this));
         adapter = new DespesaAdapter(dao.listar());
         rv.setAdapter(adapter);
+
+        btnNova = findViewById(R.id.btnNova);
+        btnNova.setOnClickListener( v -> {
+            Intent intent = new Intent();
+        });
 
 
     }
