@@ -57,4 +57,10 @@ public class DespesaAdapter extends RecyclerView.Adapter<DespesaAdapter.DespesaH
         lista.addAll(novos);
         notifyDataSetChanged();
     };
+
+    public interface ToqueDespesa{
+        void aoTocar(Despesa d);
+    }
+
+
 }
