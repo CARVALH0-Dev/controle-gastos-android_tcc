@@ -44,4 +44,9 @@ public class DespesaAdapter extends RecyclerView.Adapter<DespesaAdapter.DespesaH
         h.txValor.setText(String.valueOf(d.getValor()));
         h.txData.setText(d.getData());
     }
+
+    @Override
+    public int getItemCount() {
+        return lista.size();
+    }
 }
