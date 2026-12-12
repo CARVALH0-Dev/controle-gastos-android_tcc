@@ -1,17 +1,32 @@
 package br.senai.tcc.Adapter;
 
+import android.view.View;
+import android.widget.TextView;
+
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import br.senai.tcc.Modelo.Despesa;
+import br.senai.tcc.R;
 
 public class DespesaAdapter extends RecyclerView.Adapter<DespesaAdapter.DespesaHolder> {
     private final List<Despesa> lista = new ArrayList<>();
 
     public DespesaAdapter(List<Despesa> inicial) {
         lista.addAll(inicial);
+    }
+
+    static class DespesaHolder extends RecyclerView.ViewHolder {
+        private final TextView txDescricao, txValor, txData;
+
+        DespesaHolder(View view){
+            super(view);
+            txDescricao = view.findViewById(R.id.txDescricao);
+            txValor = view.findViewById(R.id.txValor);
+            txData = view.findViewById(R.id.txData);
+        }
     }
 
 
