@@ -23,7 +23,6 @@ public class DespesaAdapter extends RecyclerView.Adapter<DespesaAdapter.DespesaH
 
     static class DespesaHolder extends RecyclerView.ViewHolder {
         private final TextView txDescricao, txValor, txData;
-
         DespesaHolder(View view){
             super(view);
             txDescricao = view.findViewById(R.id.txDescricao);
@@ -36,5 +35,13 @@ public class DespesaAdapter extends RecyclerView.Adapter<DespesaAdapter.DespesaH
     public DespesaHolder onCreateViewHolder(ViewGroup pai, int tipo) {
         View v = LayoutInflater.from(pai.getContext()).inflate(R.layout.item_despesa, pai, false);
         return new DespesaHolder(v);
+    }
+
+    @Override
+    public void onBindViewHolder(DespesaHolder h, int position) {
+        Despesa d = lista.get(position);
+        h.txDescricao.setText(d.getDescricao());
+        h.txValor.setText(String.valueOf(d.getValor()));
+        h.txData.setText(d.getData());
     }
 }
