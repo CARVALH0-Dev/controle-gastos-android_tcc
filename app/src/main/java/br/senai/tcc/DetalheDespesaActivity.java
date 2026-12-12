@@ -3,9 +3,12 @@ package br.senai.tcc;
 import static android.app.ProgressDialog.show;
 
 import android.app.AlertDialog;
+import android.database.sqlite.SQLiteException;
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -13,8 +16,12 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.sql.SQLException;
+
 import br.senai.tcc.Modelo.Despesa;
 import br.senai.tcc.SQliteDb.DAO;
+import br.senai.tcc.ValidadorDados.DadosInvalidosExeception;
+import br.senai.tcc.ValidadorDados.DespesaValidador;
 
 public class DetalheDespesaActivity extends AppCompatActivity {
 
@@ -57,9 +64,20 @@ public class DetalheDespesaActivity extends AppCompatActivity {
             d.setDescricao(Des);
             d.setValor(Double.parseDouble(Val));
             d.setData(Dat);
-            dao.atualizar(d);
 
-            finish();
+            try{
+                DespesaValidador.validar(Des, Val);
+                int linha = dao.atualizar(d);
+                String msg = linha == 1 ? "Despesa atualizada" : "Despesa não encontrada";
+                Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
+                finish();
+            }catch(DadosInvalidosExeception e){
+                Toast.makeText(this, e.getMessage(), Toast.LENGTH_LONG).show();
+            }catch(SQLiteException e){
+                Log.e("DB",  "Falaha ao atualizar", e);
+                Toast.makeText(this, "Não foi possível salvar", Toast.LENGTH_LONG).show();
+            }
+
         });
 
         btDetalDeletar.setOnClickListener(v -> {
