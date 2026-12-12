@@ -24,6 +24,10 @@ https://github.com/user-attachments/assets/6842d5e5-b91a-4473-997d-27218fb85860
 <img width="505" height="950" alt="2026-12-12-163249_hyprshot" src="https://github.com/user-attachments/assets/029be955-0374-45f1-ba6b-17c54dab76dd" />
 <img width="612" height="969" alt="2026-12-12-163236_hyprshot" src="https://github.com/user-attachments/assets/bb381d9b-78fd-4bcb-9144-ef044b6f3f1e" />
 
+##Defeito corrigido com depurador
+<img width="1840" height="982" alt="2026-12-12-165028_hyprshot" src="https://github.com/user-attachments/assets/b458800e-2c49-4286-a2d4-15086cb455ad" />
+
+<img width="1080" height="2400" alt="defeito_corrigido_validacao_valor" src="https://github.com/user-attachments/assets/bcb01676-433f-4af2-aee0-4c024dcc5083" />
 
 ## Requisitos Funcionais
 
