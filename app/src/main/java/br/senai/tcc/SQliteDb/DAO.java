@@ -25,14 +25,14 @@ public class DAO {
         v.put("data", data);
 
         SQLiteDatabase db = helper.getWritableDatabase();
-        db.insert("Despesa", null, v);
+        db.insert("Despesas", null, v);
         db.close();
     }
 
     public List<Despesa> listar() {
         List<Despesa> lista = new ArrayList<>();
         SQLiteDatabase db = helper.getReadableDatabase();
-        Cursor c = db.rawQuery("SELECT id, descricao, valor, data FROM Despesa ", null);
+        Cursor c = db.rawQuery("SELECT id, descricao, valor, data FROM Despesas ", null);
 
         while (c.moveToNext()){
             lista.add(new Despesa(

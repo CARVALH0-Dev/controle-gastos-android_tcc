@@ -22,16 +22,16 @@ public class DbHelper extends SQLiteOpenHelper {
     @Override
     public void onCreate(SQLiteDatabase db) {
         String sql = "CREATE TABLE " + TABLE +" ("
-                    + ID +"INTEGER PRIMARY KEY AUTOINCREMENT, "
-                    + DESCRICAO + "TEXT ,"
-                    + VALOR + "REAL, "
-                    + DATA + "TEXT)";
+                    + ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
+                    + DESCRICAO + " TEXT ,"
+                    + VALOR + " REAL, "
+                    + DATA + " TEXT)";
         db.execSQL(sql);
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int antiga, int nova) {
-        db.execSQL("DROP TABLE IF EXISTS cliente");
+        db.execSQL("DROP TABLE IF EXISTS Despesas");
         onCreate(db);
     }
 }
