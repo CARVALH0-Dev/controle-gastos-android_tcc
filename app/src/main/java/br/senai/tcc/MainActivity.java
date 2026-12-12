@@ -47,7 +47,8 @@ public class MainActivity extends AppCompatActivity {
 
         btnNova = findViewById(R.id.btnNova);
         btnNova.setOnClickListener( v -> {
-            Intent intent = new Intent();
+            Intent intent = new Intent(this, form_despesa.class);
+            startActivity(intent);
         });
 
 
