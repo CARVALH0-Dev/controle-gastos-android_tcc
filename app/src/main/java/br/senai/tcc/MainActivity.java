@@ -41,7 +41,5 @@ public class MainActivity extends AppCompatActivity {
         rv.setAdapter(adapter);
 
 
-        dao.adicionar("Internet", 74.32, "07/02/2027");
-        adapter.atualizar(dao.listar());
     }
 }
