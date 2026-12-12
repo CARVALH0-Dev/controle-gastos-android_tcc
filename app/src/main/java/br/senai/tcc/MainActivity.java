@@ -1,6 +1,7 @@
 package br.senai.tcc;
 
 import android.os.Bundle;
+import android.util.Log;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -40,6 +41,7 @@ public class MainActivity extends AppCompatActivity {
         adapter = new DespesaAdapter(dao.listar());
         rv.setAdapter(adapter);
 
-
+        Despesa d = dao.buscarPorId(1);
+        Log.d("DB", d == null ? "não achou" : d.getDescricao());
     }
 }

@@ -49,7 +49,7 @@ public class DAO {
 
     public Despesa buscarPorId(int id){
         SQLiteDatabase db = helper.getReadableDatabase();
-        Cursor c = db.rawQuery("SELECT id, nome, telefone FROM cliente WHERE id = ? ",
+        Cursor c = db.rawQuery("SELECT id, descricao, valor, data FROM Despesas WHERE id = ? ",
                 new String[] { String.valueOf(id) });
         Despesa achado = null;
         if (c.moveToFirst()) {
