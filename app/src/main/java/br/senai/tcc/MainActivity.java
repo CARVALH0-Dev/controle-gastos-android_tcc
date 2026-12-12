@@ -15,10 +15,13 @@ import java.util.List;
 
 import br.senai.tcc.Adapter.DespesaAdapter;
 import br.senai.tcc.Modelo.Despesa;
+import br.senai.tcc.SQliteDb.DAO;
 
 public class MainActivity extends AppCompatActivity {
 
     private DespesaAdapter adapter;
+    private DAO dao;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -30,14 +33,13 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
+        dao = new DAO(this);
+
         RecyclerView rv = findViewById(R.id.rvLista_Despesa);
         rv.setLayoutManager(new LinearLayoutManager(this));
 
-        List<Despesa> fake = new ArrayList<>();
-        fake.add(new Despesa(1, "Mercado", 50.9, "12/12/2026"));
-        fake.add(new Despesa(2, "Uber", 22.3, "12/12/2026"));
 
-        adapter = new DespesaAdapter(fake);
+        adapter = new DespesaAdapter(dao.listar());
         rv.setAdapter(adapter);
 
     }
