@@ -34,7 +34,9 @@ public class form_despesa extends AppCompatActivity {
         btSalvar = findViewById(R.id.btSalvar);
 
         btSalvar.setOnClickListener(v -> {
-
+            String Des = edtDescricao.getText().toString();
+            String Val = edtValor.getText().toString();
+            String Dat = edtData.getText().toString();
         });
 
     }
