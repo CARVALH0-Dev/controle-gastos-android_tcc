@@ -17,7 +17,7 @@ public class DespesaValidador {
         if (descricao == null || descricao.trim().isEmpty()){
                 throw new DadosInvalidosExeception("Cade a Descricao?");
         }
-        if (valorTexto == null) {
+        if (valorTexto == null || valorTexto.trim().isEmpty()) {
                 throw new DadosInvalidosExeception("Coloca um valor valido!?");
         }
     }

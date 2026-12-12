@@ -55,18 +55,26 @@ public class DetalheDespesaActivity extends AppCompatActivity {
 
         id = getIntent().getIntExtra("id", -1);
         Despesa d = dao.buscarPorId(id);
+        if (d == null) {
+            Toast.makeText(this, "Despesa não encontrada", Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
+
+        edtDetalDescricao.setText(d.getDescricao());
+        edtDetalValor.setText(String.valueOf(d.getValor()));
+        edtDetalData.setText(d.getData());
 
         btDetalSalvar.setOnClickListener(v -> {
             String Des = edtDetalDescricao.getText().toString();
             String Val = edtDetalValor.getText().toString();
             String Dat = edtDetalData.getText().toString();
 
-            d.setDescricao(Des);
-            d.setValor(Double.parseDouble(Val));
-            d.setData(Dat);
-
             try{
                 DespesaValidador.validar(Des, Val);
+                d.setDescricao(Des);
+                d.setValor(Double.parseDouble(Val));
+                d.setData(Dat);
                 int linha = dao.atualizar(d);
                 String msg = linha == 1 ? "Despesa atualizada" : "Despesa não encontrada";
                 Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
