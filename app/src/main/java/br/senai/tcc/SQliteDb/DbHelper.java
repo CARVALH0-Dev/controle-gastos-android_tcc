@@ -10,7 +10,22 @@ public class DbHelper extends SQLiteOpenHelper {
     private static final String db_name = "Despesas.db";
     private static final int db_version = 1;
 
+    private static final String TABLE = "Despesas";
+    private static final String ID = "id";
+    private static final String DESCRICAO = "Descricao";
+    private static final String VALOR = "Valor";
+    private static final String DATA = "Data";
     public DbHelper(Context context) {
         super(context, db_name, null, db_version);
+    }
+
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        String sql = "CREATE TABLE " + TABLE +" ("
+                    + ID +"INTEGER PRIMARY KEY AUTOINCREMENT, "
+                    + DESCRICAO + "TEXT ,"
+                    + VALOR + "REAL, "
+                    + DATA + "TEXT)";
+        db.execSQL(sql);
     }
 }
