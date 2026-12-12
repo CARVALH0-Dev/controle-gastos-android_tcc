@@ -50,7 +50,7 @@
         tools:layout_editor_absoluteX="40dp" />
 
     <Button
-        android:id="@+id/edtSalvar"
+        android:id="@+id/btSalvar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="56dp"

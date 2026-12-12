@@ -1,6 +1,8 @@
 package br.senai.tcc;
 
 import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -9,6 +11,11 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class form_despesa extends AppCompatActivity {
+
+    private EditText edtDescricao;
+    private EditText edtValor;
+    private EditText edtData;
+    private Button btSalvar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -20,5 +27,15 @@ public class form_despesa extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        edtDescricao = findViewById(R.id.edtDescricao);
+        edtValor = findViewById(R.id.edtValor);
+        edtData = findViewById(R.id.edtData);
+        btSalvar = findViewById(R.id.btSalvar);
+
+        btSalvar.setOnClickListener(v -> {
+
+        });
+
     }
 }
