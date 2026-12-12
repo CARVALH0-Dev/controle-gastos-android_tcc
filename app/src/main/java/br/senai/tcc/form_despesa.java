@@ -10,6 +10,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import br.senai.tcc.SQliteDb.DAO;
+
 public class form_despesa extends AppCompatActivity {
 
     private EditText edtDescricao;
@@ -28,6 +30,8 @@ public class form_despesa extends AppCompatActivity {
             return insets;
         });
 
+        DAO dao = new DAO(this);
+
         edtDescricao = findViewById(R.id.edtDescricao);
         edtValor = findViewById(R.id.edtValor);
         edtData = findViewById(R.id.edtData);
@@ -37,6 +41,9 @@ public class form_despesa extends AppCompatActivity {
             String Des = edtDescricao.getText().toString();
             String Val = edtValor.getText().toString();
             String Dat = edtData.getText().toString();
+
+            dao.adicionar(Des, Double.parseDouble(Val), Dat);
+            finish();
         });
 
     }
