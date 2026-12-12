@@ -11,6 +11,9 @@ import java.util.List;
 
 import br.senai.tcc.Modelo.Despesa;
 
+/**
+ * Gerencia as operações de acesso aos dados de despesas no banco SQLite.
+ */
 public class DAO {
     private DbHelper helper;
 
