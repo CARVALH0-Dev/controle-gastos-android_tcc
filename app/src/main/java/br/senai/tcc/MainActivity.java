@@ -1,5 +1,6 @@
 package br.senai.tcc;
 
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -45,6 +46,7 @@ public class MainActivity extends AppCompatActivity {
         adapter = new DespesaAdapter(dao.listar());
         rv.setAdapter(adapter);
 
+
         adapter.setToque(new DespesaAdapter.ToqueDespesa() {
             @Override
             public void aoTocar(Despesa d) {
@@ -54,6 +56,7 @@ public class MainActivity extends AppCompatActivity {
             }
 
         });
+
 
         btnNova = findViewById(R.id.btnNova);
         btnNova.setOnClickListener( v -> {

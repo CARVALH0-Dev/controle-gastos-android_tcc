@@ -1,5 +1,8 @@
 package br.senai.tcc;
 
+import static android.app.ProgressDialog.show;
+
+import android.app.AlertDialog;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -57,6 +60,18 @@ public class DetalheDespesaActivity extends AppCompatActivity {
             dao.atualizar(d);
 
             finish();
+        });
+
+        btDetalDeletar.setOnClickListener(v -> {
+            new AlertDialog.Builder(this)
+                    .setTitle("Deletar Despesa")
+                    .setMessage("Excluir " + d.getDescricao() + "?")
+                    .setPositiveButton("Excluir", (dialog, which) -> {
+                        dao.Excluir(d.getId());
+                        finish();
+                    })
+                    .setNegativeButton("Cancelar", null)
+                    .show();
         });
     }
 }
