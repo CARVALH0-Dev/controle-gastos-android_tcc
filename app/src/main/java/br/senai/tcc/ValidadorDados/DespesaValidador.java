@@ -8,7 +8,7 @@ public class DespesaValidador {
      * Confere os dados informados para uma despesa.
      *
      * @param descricao descrição da despesa, obrigatória e não pode conter apenas espaços
-     * @param valorTexto valor da despesa em texto, não pode ser nulo
+     * @param valorTexto valor da despesa em texto, obrigatório e numérico maior que zero
      * @throws DadosInvalidosExeception se algum dado informado for inválido
      */
     public static void validar(String descricao, String valorTexto)

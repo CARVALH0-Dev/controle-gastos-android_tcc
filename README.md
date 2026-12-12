@@ -26,7 +26,7 @@ Tema: Controle de Gastos Pessoais
 | **RF04** | `Despesa`, `DbHelper` | `DespesaTest.criacaoDespesa_dadosCorretos` |
 | **RF05** | `MainActivity`, `DespesaAdapter`, `DAO` | Verificação manual (usa Android/SQLite) |
 | **RF06** | `DetalheDespesaActivity`, `DAO` | Verificação manual (usa Android/SQLite) |
-| **RF07** | `DetalheDespesaar e cadastrar uma deActivity`, `DAO` | Verificação manual (usa Android/SQLite) |
+| **RF07** | `DetalheDespesaActivity`, `DAO` | Verificação manual (usa Android/SQLite) |
 
 ## Como Rodar o App
 
