@@ -35,10 +35,10 @@ public class form_despesa extends AppCompatActivity {
 
         DAO dao = new DAO(this);
 
-        edtDescricao = findViewById(R.id.edtDescricao);
-        edtValor = findViewById(R.id.edtValor);
-        edtData = findViewById(R.id.edtData);
-        btSalvar = findViewById(R.id.btSalvar);
+        edtDescricao = findViewById(R.id.edtDetalDescricao);
+        edtValor = findViewById(R.id.edtDetalValor);
+        edtData = findViewById(R.id.edtDetalData);
+        btSalvar = findViewById(R.id.btDetalSalvar);
 
         btSalvar.setOnClickListener(v -> {
             String Des = edtDescricao.getText().toString();

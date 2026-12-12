@@ -5,6 +5,74 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".DetalheDespesaActivity">
+    android:background="#212121"
+    tools:context=".form_despesa">
+
+    <EditText
+        android:id="@+id/edtDetalDescricao"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginHorizontal="40dp"
+        android:layout_marginTop="200dp"
+        android:backgroundTint="#E1A044"
+        android:hint="Nova Descrição"
+        android:textColorHint="#61E1A044"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <EditText
+        android:id="@+id/edtDetalValor"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginHorizontal="40dp"
+        android:layout_marginTop="20dp"
+        android:backgroundTint="#E1A044"
+        android:hint="Novo valor"
+        android:inputType="numberDecimal"
+        android:textColorHint="#61E1A044"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/edtDetalDescricao" />
+
+    <EditText
+        android:id="@+id/edtDetalData"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginHorizontal="40dp"
+        android:layout_marginTop="20dp"
+        android:backgroundTint="#E1A044"
+        android:hint="Nova Data"
+        android:inputType="date"
+        android:textColorHint="#61E1A044"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@+id/edtDetalValor"
+        tools:layout_editor_absoluteX="40dp" />
+
+    <Button
+        android:id="@+id/btDetalSalvar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="40dp"
+        android:layout_marginTop="56dp"
+        android:backgroundTint="#E1A044"
+        android:text="Salvar "
+        app:cornerRadius="8dp"
+        app:layout_constraintTop_toBottomOf="@+id/edtDetalData"
+        tools:layout_editor_absoluteX="0dp" />
+
+    <Button
+        android:id="@+id/btDetalDeletar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="40dp"
+        android:layout_marginTop="112dp"
+        android:backgroundTint="#E1A044"
+        android:text="Deletar"
+        app:cornerRadius="8dp"
+        app:layout_constraintTop_toBottomOf="@+id/edtDetalData"
+        tools:layout_editor_absoluteX="40dp" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
