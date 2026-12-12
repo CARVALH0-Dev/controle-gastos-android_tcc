@@ -3,6 +3,7 @@ package br.senai.tcc;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -11,6 +12,8 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import br.senai.tcc.SQliteDb.DAO;
+import br.senai.tcc.ValidadorDados.DadosInvalidosExeception;
+import br.senai.tcc.ValidadorDados.DespesaValidador;
 
 public class form_despesa extends AppCompatActivity {
 
@@ -42,8 +45,14 @@ public class form_despesa extends AppCompatActivity {
             String Val = edtValor.getText().toString();
             String Dat = edtData.getText().toString();
 
-            dao.adicionar(Des, Double.parseDouble(Val), Dat);
-            finish();
+            try{
+                DespesaValidador.validar(Des, Val);
+                dao.adicionar(Des, Double.parseDouble(Val), Dat);
+                finish();
+            }catch (DadosInvalidosExeception e){
+                Toast.makeText(this, e.getMessage(), Toast.LENGTH_LONG).show();
+            }
+
         });
 
     }
