@@ -76,4 +76,11 @@ public class DAO {
         db.close();
         return linhas;
     }
+
+    public int Excluir(int id){
+        SQLiteDatabase db = helper.getWritableDatabase();
+        int linhas = db.delete("Despesas", "id = ?", new String[]{ String.valueOf(id)});
+        db.close();
+        return linhas;
+    }
 }
