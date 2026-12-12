@@ -1,6 +1,8 @@
 package br.senai.tcc;
 
 import org.junit.Test;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertThrows;
 
 import br.senai.tcc.ValidadorDados.DadosInvalidosExeception;
 import br.senai.tcc.ValidadorDados.DespesaValidador;
@@ -11,4 +13,15 @@ public class DespesaValidadorTest {
     public void dadosValidospassa() throws DadosInvalidosExeception {
         DespesaValidador.validar("Mercado", "50.00");
     }
+
+    // RF02: a descrição da despesa é obrigatória
+    @Test
+    public void descricaoEmBranco() {
+        DadosInvalidosExeception e = assertThrows(
+                DadosInvalidosExeception.class,
+                () -> DespesaValidador.validar("   ", "50.00"));
+        assertEquals("Cade a Descricao?", e.getMessage());
+    }
+
+
 }
