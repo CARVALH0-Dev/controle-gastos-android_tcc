@@ -1,6 +1,16 @@
 package br.senai.tcc.ValidadorDados;
-
+/**
+ * Valida os dados de entrada de uma despesa antes de salvar no banco.
+ */
 public class DespesaValidador {
+
+    /**
+     * Confere os dados informados para uma despesa.
+     *
+     * @param descricao descrição da despesa, obrigatória e não pode conter apenas espaços
+     * @param valorTexto valor da despesa em texto, não pode ser nulo
+     * @throws DadosInvalidosExeception se algum dado informado for inválido
+     */
     public static void validar(String descricao, String valorTexto)
         throws DadosInvalidosExeception {
 
