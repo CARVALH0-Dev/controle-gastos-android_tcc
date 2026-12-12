@@ -45,11 +45,23 @@ public class MainActivity extends AppCompatActivity {
         adapter = new DespesaAdapter(dao.listar());
         rv.setAdapter(adapter);
 
+        adapter.setToque(new DespesaAdapter.ToqueDespesa() {
+            @Override
+            public void aoTocar(Despesa d) {
+                Intent i = new Intent(MainActivity.this, DetalheDespesaActivity.class);
+                i.putExtra("id", d.getId());
+                startActivity(i);
+            }
+
+        });
+
         btnNova = findViewById(R.id.btnNova);
         btnNova.setOnClickListener( v -> {
-            Intent intent = new Intent(this, form_despesa.class);
-            startActivity(intent);
+            Intent i = new Intent(this, form_despesa.class);
+            startActivity(i);
         });
+
+
     }
 
     @Override

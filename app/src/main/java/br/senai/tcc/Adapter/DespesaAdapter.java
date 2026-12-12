@@ -47,10 +47,6 @@ public class DespesaAdapter extends RecyclerView.Adapter<DespesaAdapter.DespesaH
         h.txData.setText(d.getData());
 
         h.itemView.setOnClickListener(v -> Toque.aoTocar(d));
-        h.itemView.setOnLongClickListener(v -> {
-            Toque.aoTocar(d);
-            return true;
-        });
     }
 
     @Override
