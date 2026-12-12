@@ -2,8 +2,14 @@ package br.senai.tcc.SQliteDb;
 
 import android.content.ContentValues;
 import android.content.Context;
+import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import br.senai.tcc.Modelo.Despesa;
 
 public class DAO {
     private DbHelper helper;
@@ -21,5 +27,13 @@ public class DAO {
         SQLiteDatabase db = helper.getWritableDatabase();
         db.insert("Despesa", null, v);
         db.close();
+    }
+
+    public List<Despesa> listar() {
+        List<Despesa> lista = new ArrayList<>();
+        SQLiteDatabase db = helper.getReadableDatabase();
+        Cursor c = db.rawQuery("SELECT id, descricao, valor, data FROM Despesa ", null);
+
+
     }
 }
