@@ -1,8 +1,11 @@
 package br.senai.tcc.Adapter;
 
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
@@ -27,7 +30,11 @@ public class DespesaAdapter extends RecyclerView.Adapter<DespesaAdapter.DespesaH
             txValor = view.findViewById(R.id.txValor);
             txData = view.findViewById(R.id.txData);
         }
+    })
+
+    @Override
+    public DespesaHolder onCreateViewHolder(ViewGroup pai, int tipo) {
+        View v = LayoutInflater.from(pai.getContext()).inflate(R.layout.item_despesa, pai, false);
+        return new DespesaHolder(v);
     }
-
-
 }
