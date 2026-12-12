@@ -28,4 +28,10 @@ public class DbHelper extends SQLiteOpenHelper {
                     + DATA + "TEXT)";
         db.execSQL(sql);
     }
+
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int antiga, int nova) {
+        db.execSQL("DROP TABLE IF EXISTS cliente");
+        onCreate(db);
+    }
 }
