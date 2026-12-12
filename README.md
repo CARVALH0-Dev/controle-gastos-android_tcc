@@ -6,14 +6,15 @@ Turma: G101662
 
 Tema: Controle de Gastos Pessoais
 
-##Capturas de tela e Vídeo pra facilita seu Trampo
+## Capturas de tela e Vídeo pra facilita seu Trampo
 
 
-##Vídeo - Recomendado
+## Vídeo - Recomendado
+
 https://github.com/user-attachments/assets/6842d5e5-b91a-4473-997d-27218fb85860
 
 
-##Capturas
+## Capturas
 <img width="463" height="960" alt="2026-12-12-163442_hyprshot" src="https://github.com/user-attachments/assets/4c86eb6b-5718-4e0b-9372-f5c36f9d55af" />
 <img width="615" height="1011" alt="2026-12-12-163431_hyprshot" src="https://github.com/user-attachments/assets/daedc420-9bca-4284-86a4-38ecc4180aa8" />
 <img width="1228" height="758" alt="2026-12-12-163417_hyprshot" src="https://github.com/user-attachments/assets/8d13dd35-0053-47c7-b4c1-7796617a94dd" />
@@ -24,7 +25,7 @@ https://github.com/user-attachments/assets/6842d5e5-b91a-4473-997d-27218fb85860
 <img width="505" height="950" alt="2026-12-12-163249_hyprshot" src="https://github.com/user-attachments/assets/029be955-0374-45f1-ba6b-17c54dab76dd" />
 <img width="612" height="969" alt="2026-12-12-163236_hyprshot" src="https://github.com/user-attachments/assets/bb381d9b-78fd-4bcb-9144-ef044b6f3f1e" />
 
-##Defeito corrigido com depurador
+## Defeito corrigido com depurador
 <img width="1840" height="982" alt="2026-12-12-165028_hyprshot" src="https://github.com/user-attachments/assets/b458800e-2c49-4286-a2d4-15086cb455ad" />
 
 <img width="1080" height="2400" alt="defeito_corrigido_validacao_valor" src="https://github.com/user-attachments/assets/bcb01676-433f-4af2-aee0-4c024dcc5083" />
