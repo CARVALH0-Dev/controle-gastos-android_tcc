@@ -29,7 +29,7 @@ public class DespesaAdapter extends RecyclerView.Adapter<DespesaAdapter.DespesaH
             txValor = view.findViewById(R.id.txValor);
             txData = view.findViewById(R.id.txData);
         }
-    })
+    }
 
     @Override
     public DespesaHolder onCreateViewHolder(ViewGroup pai, int tipo) {
@@ -48,5 +48,11 @@ public class DespesaAdapter extends RecyclerView.Adapter<DespesaAdapter.DespesaH
     @Override
     public int getItemCount() {
         return lista.size();
-    }
+    };
+
+    public void atualizar(List<Despesa> novos) {
+        lista.clear();
+        lista.addAll(novos);
+        notifyDataSetChanged();
+    };
 }
