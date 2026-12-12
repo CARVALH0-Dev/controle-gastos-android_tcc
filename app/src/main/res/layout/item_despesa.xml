@@ -47,7 +47,7 @@
 
         <TextView
             android:id="@+id/txValor"
-            android:layout_width="119dp"
+            android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:text="123.32R$"
             android:textAlignment="center"
