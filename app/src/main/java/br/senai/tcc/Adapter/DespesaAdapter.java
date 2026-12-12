@@ -62,5 +62,9 @@ public class DespesaAdapter extends RecyclerView.Adapter<DespesaAdapter.DespesaH
         void aoTocar(Despesa d);
     }
 
+    private ToqueDespesa Toque;
+    public void setToque(ToqueDespesa Toque){
+        this.Toque = Toque;
+    }
 
 }
