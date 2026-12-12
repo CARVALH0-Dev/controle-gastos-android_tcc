@@ -34,6 +34,16 @@ public class DAO {
         SQLiteDatabase db = helper.getReadableDatabase();
         Cursor c = db.rawQuery("SELECT id, descricao, valor, data FROM Despesa ", null);
 
-
+        while (c.moveToNext()){
+            lista.add(new Despesa(
+                    c.getInt(0),
+                    c.getString(1),
+                    c.getDouble(2),
+                    c.getString(3)
+            ));
+        }
+        c.close();
+        db.close();
+        return lista;
     }
 }
