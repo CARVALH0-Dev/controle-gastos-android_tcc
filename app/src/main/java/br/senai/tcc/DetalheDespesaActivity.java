@@ -54,7 +54,9 @@ public class DetalheDespesaActivity extends AppCompatActivity {
             d.setDescricao(Des);
             d.setValor(Double.parseDouble(Val));
             d.setData(Dat);
-            dao.atualizar(d.);
+            dao.atualizar(d);
+
+            finish();
         });
     }
 }
