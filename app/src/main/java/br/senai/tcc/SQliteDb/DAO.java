@@ -47,8 +47,21 @@ public class DAO {
         return lista;
     }
 
-    public void buscarPorId(int id){
+    public Despesa buscarPorId(int id){
         SQLiteDatabase db = helper.getReadableDatabase();
-        Cursor c = db.rawQuery("SELECT id, nome, telefone FROM cliente WHERE id = ? ", new String[] { String.valueOf(id) });
+        Cursor c = db.rawQuery("SELECT id, nome, telefone FROM cliente WHERE id = ? ",
+                new String[] { String.valueOf(id) });
+        Despesa achado = null;
+        if (c.moveToFirst()) {
+            achado = new Despesa(
+                    c.getInt(0),
+                    c.getString(1),
+                    c.getDouble(2),
+                    c.getString(3)
+            );
+        }
+        c.close();
+        db.close();
+        return achado;
     }
 }
