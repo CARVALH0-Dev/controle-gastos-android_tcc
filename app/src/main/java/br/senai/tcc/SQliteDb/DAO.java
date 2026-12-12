@@ -64,4 +64,16 @@ public class DAO {
         db.close();
         return achado;
     }
+
+    public int atualizar(Despesa d){
+        ContentValues v = new ContentValues();
+        v.put("descricao", d.getDescricao());
+        v.put("valor", d.getValor());
+        v.put("data", d.getData());
+
+        SQLiteDatabase db = helper.getWritableDatabase();
+        int linhas = db.update("Despesas", v, "id = ?", new String[]{String.valueOf( d.getId() )});
+        db.close();
+        return linhas;
+    }
 }

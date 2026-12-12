@@ -41,7 +41,6 @@ public class MainActivity extends AppCompatActivity {
         adapter = new DespesaAdapter(dao.listar());
         rv.setAdapter(adapter);
 
-        Despesa d = dao.buscarPorId(1);
-        Log.d("DB", d == null ? "não achou" : d.getDescricao());
+
     }
 }
