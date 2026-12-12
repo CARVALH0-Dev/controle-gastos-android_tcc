@@ -23,5 +23,12 @@ public class DespesaValidadorTest {
         assertEquals("Cade a Descricao?", e.getMessage());
     }
 
-
+    // RF03: o valor da despesa deve ser informado
+    @Test
+    public void valorNulo() {
+        DadosInvalidosExeception e = assertThrows(
+                DadosInvalidosExeception.class,
+                () -> DespesaValidador.validar("Mercado", null));
+        assertEquals("Coloca um valor valido!?", e.getMessage());
+    }
 }
