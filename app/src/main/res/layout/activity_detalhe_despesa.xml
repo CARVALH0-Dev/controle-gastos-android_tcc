@@ -23,7 +23,18 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <EditText
+    <TextView
+        android:id="@+id/titulo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="108dp"
+        android:text="Edição da Despesa"
+        android:textAlignment="center"
+        android:textColor="#E1A044"
+        android:textSize="35sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:layout_editor_absoluteX="0dp" /><EditText
         android:id="@+id/edtDetalValor"
         android:layout_width="match_parent"
         android:layout_height="50dp"
