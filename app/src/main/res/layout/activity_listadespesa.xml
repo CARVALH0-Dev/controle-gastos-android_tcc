@@ -22,7 +22,7 @@
         android:id="@+id/btnNova"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="30dp"
+        android:layout_marginBottom="60dp"
         android:layout_marginHorizontal="40dp"
         android:backgroundTint="#E1A044"
         android:text="Nova Despesa"
