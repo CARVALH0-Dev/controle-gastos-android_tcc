@@ -49,8 +49,7 @@ https://github.com/user-attachments/assets/6842d5e5-b91a-4473-997d-27218fb85860
 | **RF03** | `DespesaValidador`, `DadosInvalidosExeception`, `form_despesa`, `DetalheDespesaActivity` | `DespesaValidadorTest.valorNulo` |
 | **RF04** | `Despesa`, `DbHelper` | `DespesaTest.criacaoDespesa_dadosCorretos` |
 | **RF05** | `MainActivity`, `DespesaAdapter`, `DAO` | Verificação manual (usa Android/SQLite) |
-| **RF06** | `DetalheDespesaActivity`, `DAO` | Verificação manual (usa Android/SQLite) |
-| **RF07** | `DetalheDespesaActivity`, `DAO` | Verificação manual (usa Android/SQLite) |
+| **RF06** | `DetalheDespesaActivity`, `DAO` | Verificação manual (usa Android/SQLite) || **RF07** | `DetalheDespesaActivity`, `DAO` | Verificação manual (usa Android/SQLite) |
 
 ## Como Rodar o App
 

@@ -20,5 +20,13 @@ public class DespesaValidador {
         if (valorTexto == null || valorTexto.trim().isEmpty()) {
                 throw new DadosInvalidosExeception("Coloca um valor valido!?");
         }
+        try {
+            double valor = Double.parseDouble(valorTexto.trim());
+            if (valor <= 0) {
+                throw new DadosInvalidosExeception("Coloca um valor valido!?");
+            }
+        } catch (NumberFormatException e) {
+            throw new DadosInvalidosExeception("Coloca um valor valido!?");
+        }
     }
 }
