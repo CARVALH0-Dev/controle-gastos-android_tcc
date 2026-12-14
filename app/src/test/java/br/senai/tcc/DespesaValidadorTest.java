@@ -31,4 +31,22 @@ public class DespesaValidadorTest {
                 () -> DespesaValidador.validar("Mercado", null));
         assertEquals("Coloca um valor valido!?", e.getMessage());
     }
+
+    // valor só com ponto / texto não numérico
+    @Test
+    public void valorNaoNumerico() {
+        DadosInvalidosExeception e = assertThrows(
+                DadosInvalidosExeception.class,
+                () -> DespesaValidador.validar("Mercado", "."));
+        assertEquals("Coloca um valor valido!?", e.getMessage());
+    }
+
+    // valor menor ou igual a zero
+    @Test
+    public void valorMenor_IgualZero() {
+        DadosInvalidosExeception e = assertThrows(
+                DadosInvalidosExeception.class,
+                () -> DespesaValidador.validar("Mercado", "0"));
+        assertEquals("Coloca um valor valido!?", e.getMessage());
+    }
 }
