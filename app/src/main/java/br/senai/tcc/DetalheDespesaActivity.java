@@ -93,8 +93,13 @@ public class DetalheDespesaActivity extends AppCompatActivity {
                     .setTitle("Deletar Despesa")
                     .setMessage("Excluir " + d.getDescricao() + "?")
                     .setPositiveButton("Excluir", (dialog, which) -> {
-                        dao.Excluir(d.getId());
-                        finish();
+                        try {
+                            dao.Excluir(d.getId());
+                            finish();
+                        } catch (SQLiteException e) {
+                            Log.e("DB", "Falha ao excluir", e);
+                            Toast.makeText(this, "Não foi possível excluir", Toast.LENGTH_LONG).show();
+                        }
                     })
                     .setNegativeButton("Cancelar", null)
                     .show();
