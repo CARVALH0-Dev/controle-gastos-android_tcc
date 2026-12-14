@@ -49,7 +49,8 @@ https://github.com/user-attachments/assets/6842d5e5-b91a-4473-997d-27218fb85860
 | **RF03** | `DespesaValidador`, `DadosInvalidosExeception`, `form_despesa`, `DetalheDespesaActivity` | `DespesaValidadorTest.valorNulo` |
 | **RF04** | `Despesa`, `DbHelper` | `DespesaTest.criacaoDespesa_dadosCorretos` |
 | **RF05** | `MainActivity`, `DespesaAdapter`, `DAO` | Verificação manual (usa Android/SQLite) |
-| **RF06** | `DetalheDespesaActivity`, `DAO` | Verificação manual (usa Android/SQLite) || **RF07** | `DetalheDespesaActivity`, `DAO` | Verificação manual (usa Android/SQLite) |
+| **RF06** | `DetalheDespesaActivity`, `DAO` | Verificação manual (usa Android/SQLite) |
+| **RF07** | `DetalheDespesaActivity`, `DAO` | Verificação manual (usa Android/SQLite) |
 
 ## Como Rodar o App
 
@@ -60,8 +61,13 @@ https://github.com/user-attachments/assets/6842d5e5-b91a-4473-997d-27218fb85860
 
 ## Defeito Encontrado e Corrigido com o Depurador
 
-- Ao abrir a tela de edição de uma despesa e clicar em Salvar com o campo de valor vazio ou com texto inválido, o aplicativo fechava sozinho com `NumberFormatException` em vez de exibir a mensagem de validação para o usuário.
-- No listener do botão `btDetalSalvar` em `DetalheDespesaActivity.java` (e na falta de validação de texto vazio/não numérico em `DespesaValidador.java`), a conversão `Double.parseDouble(Val)` era executada **antes** do bloco `try` e **antes** da chamada a `DespesaValidador.validar(Des, Val)`. Com um breakpoint nessa linha pelo depurador do Android Studio, foi possível observar que `Val` chegava como `""` (string vazia) e estourava a exceção antes de entrar no `try/catch`.
-- Como foi corrigido:
-    1. Em `DetalheDespesaActivity.java`, a chamada `DespesaValidador.validar(Des, Val)` foi movida para **dentro** do bloco `try` e **antes** de `d.setValor(Double.parseDouble(...))`.
-    2. Em `DespesaValidador.java`, a validação de `valorTexto` foi ajustada para rejeitar também strings vazias, textos não numéricos e valores menores ou iguais a zero, lançando `DadosInvalidosExeception`.
+- Tava editando uma despesa, deixei o valor vazio (ou botei só um ponto) e cliquei em Salvar. O app fechava sozinho em vez de mostrar a mensagem de validação.
+- No depurador (breakpoint no Salvar do detalhe), vi que o `Double.parseDouble(Val)` rodava antes do `DespesaValidador.validar(...)`. Com `Val` vazio ou `"."`, estourava `NumberFormatException` e o `try/catch` da validação nem chegava a pegar.
+- Como corrigi:
+  1. Passei a chamar `DespesaValidador.validar(Des, Val)` **dentro** do `try` e **antes** do `parseDouble`.
+  2. No `DespesaValidador`, além de descrição/valor vazios, agora rejeita texto que não é número (tipo `"."`) e valor menor ou igual a zero, jogando `DadosInvalidosExeception` pro Toast.
+  3. No cadastro e na exclusão, se o SQLite falhar, mostro Toast e mando o erro pro Logcat (`Log.e`), sem fechar o app.
+
+## Observação sobre o DAO
+
+Se precisar adicionar um campo novo na despesa, no `DAO` tem que mexer em **4 lugares**: `adicionar`, `listar`, `buscarPorId` e `atualizar`.
