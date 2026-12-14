@@ -15,6 +15,9 @@ import br.senai.tcc.SQliteDb.DAO;
 import br.senai.tcc.ValidadorDados.DadosInvalidosExeception;
 import br.senai.tcc.ValidadorDados.DespesaValidador;
 
+import android.database.sqlite.SQLiteException;
+import android.util.Log;
+
 public class form_despesa extends AppCompatActivity {
 
     private EditText edtDescricao;
@@ -51,6 +54,9 @@ public class form_despesa extends AppCompatActivity {
                 finish();
             }catch (DadosInvalidosExeception e){
                 Toast.makeText(this, e.getMessage(), Toast.LENGTH_LONG).show();
+            }catch (SQLiteException e){
+                Log.e("DB", "Falha ao cadastrar", e);
+                Toast.makeText(this, "Não foi possível salvar", Toast.LENGTH_LONG).show();
             }
 
         });
