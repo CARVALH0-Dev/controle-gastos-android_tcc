@@ -15,7 +15,7 @@ https://github.com/user-attachments/assets/6842d5e5-b91a-4473-997d-27218fb85860
 
 
 ## Capturas
-<img width="463" height="960" alt="2026-12-12-163442_hyprshot" src="https://github.com/user-attachments/assets/4c86eb6b-5718-4e0b-9372-f5c36f9d55af" />
+<img width="298" height="661" alt="2026-12-16-181830_hyprshot" src="https://github.com/user-attachments/assets/adf9e2f8-de73-41ae-a29b-f31ef75d5647" />
 <img width="615" height="1011" alt="2026-12-12-163431_hyprshot" src="https://github.com/user-attachments/assets/daedc420-9bca-4284-86a4-38ecc4180aa8" />
 <img width="1228" height="758" alt="2026-12-12-163417_hyprshot" src="https://github.com/user-attachments/assets/8d13dd35-0053-47c7-b4c1-7796617a94dd" />
 <img width="456" height="987" alt="2026-12-12-163412_hyprshot" src="https://github.com/user-attachments/assets/7d756f08-5192-4620-b150-d4604c65d31e" />
