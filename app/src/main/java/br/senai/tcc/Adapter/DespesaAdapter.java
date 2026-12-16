@@ -43,7 +43,7 @@ public class DespesaAdapter extends RecyclerView.Adapter<DespesaAdapter.DespesaH
         Despesa d = lista.get(position);
         h.txId.setText(String.valueOf(d.getId()));
         h.txDescricao.setText(d.getDescricao());
-        h.txValor.setText(String.valueOf(d.getValor()));
+        h.txValor.setText(String.format(java.util.Locale.getDefault(), "%.2f R$", d.getValor()));
         h.txData.setText(d.getData());
 
         h.itemView.setOnClickListener(v -> Toque.aoTocar(d));
